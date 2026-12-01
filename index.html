@@ -13,7 +13,14 @@ gtag('config', 'G-4173RN4PF7');
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>開心愛家園療癒</title>
+<title>開心愛家園療癒｜情緒陪伴・自我覺察・免費療癒資源</title>
+<meta name="description" content="開心愛家園療癒由 BoBo 陪伴你透過情緒覺察、內在小孩練習、冥想與免費資源，找回生活的平靜與力量。">
+<link rel="canonical" href="https://happylovehomehealing.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="開心愛家園療癒｜BoBo ❤️ 我在">
+<meta property="og:description" content="情緒陪伴、自我覺察與免費資源，陪你慢慢找回自己的光。">
+<meta property="og:url" content="https://happylovehomehealing.org/">
+<meta property="og:image" content="https://happylovehomehealing.org/happylovehome.png">
 <link rel="manifest" href="/manifest.json?v=7">
 <link rel="icon" type="image/png" href="/icon-512.png?v=7">
 <link rel="apple-touch-icon" href="/icon-512.png?v=7">
@@ -665,10 +672,36 @@ html{scroll-behavior:smooth;}
 }
 </style>
 <meta name="bobo-update" content="little-feelings-category-20261106-v6">
+<style>
+
+/* 首頁視覺與手機閱讀優化；保留既有表單與功能 */
+*, *::before, *::after { box-sizing: border-box; }
+body { line-height: 1.75; overflow-wrap: anywhere; }
+main { display: block; }
+main > img:first-child { width: min(92%, 800px); margin: 24px auto 20px; }
+.brand-meaning, .healing-map-guide, .home-intro { max-width: 800px; margin-left: auto; margin-right: auto; }
+.grid { max-width: 760px; padding: 0 18px; }
+.card { border: 1px solid #ebdfe6; box-shadow: 0 9px 30px rgba(90, 60, 78, .08); padding: clamp(22px, 5vw, 34px); }
+.card h2 { font-size: clamp(1.35rem, 4.5vw, 1.7rem); line-height: 1.4; }
+.card p { line-height: 1.85; }
+.card input:not([type="hidden"]), .card textarea { max-width: 100%; }
+.card button, .card .linkbtn { max-width: 100%; overflow-wrap: anywhere; }
+.site-directory-link { font-size: 14px; }
+.platform-note { color: #6f5e68; font-size: .875rem; }
+.platform-detail { color: #68565f; }
+:focus-visible { outline: 3px solid #704468; outline-offset: 3px; }
+@media (max-width: 560px) {
+  .grid { padding: 0 14px; }
+  .card { margin: 16px 0; padding: 22px 18px; border-radius: 22px; }
+  .site-directory-link { font-size: 14px; }
+}
+
+</style>
 </head>
 
 <body>
-<img src="happylovehome.png"
+<main id="main-content">
+<img fetchpriority="high" decoding="async" src="happylovehome.png"
 alt="開心愛家園療癒｜黑暗中的光・生活的燈塔"
 style="
 width:90%;
@@ -695,7 +728,7 @@ box-shadow:0 4px 15px rgba(0,0,0,.15);
   <img
     src="bobo-healing-service-map.png"
     alt="BoBo 療癒服務理念與方向地圖：從被看見、被陪伴，慢慢走回自己"
-    loading="eager"
+    loading="lazy"
     decoding="async">
   <figcaption>從被看見、被陪伴，到溫柔地走回自己。</figcaption>
 </figure>
@@ -911,7 +944,7 @@ target="_blank">
 
 <div class="card">
 
-<img src="bobo-banner.png"
+<img src="bobo-banner.png" alt="BoBo 吃喝玩樂旅遊與慢活生活分享" loading="lazy" decoding="async"
 style="
 width:100%;
 border-radius:20px;
@@ -1479,7 +1512,7 @@ document.addEventListener('click', async function(e){
 睡前一句安撫、寵物訊息與七頻人生代碼。
 </p>
 
-<img src="app-guide.png"
+<img src="app-guide.png" alt="開心療癒加入手機主畫面的使用指南" loading="lazy" decoding="async"
 style="
 width:100%;
 max-width:800px;
@@ -1553,6 +1586,7 @@ style="background:#9b6a91;color:white;border:none;padding:15px 35px;border-radiu
   <img
     src="bobo-encourage-poster.png"
     alt="寄一封鼓勵給 BoBo"
+    loading="lazy" decoding="async"
     style="
       width:100%;
       max-width:700px;
