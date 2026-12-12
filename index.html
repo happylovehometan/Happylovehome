@@ -1743,46 +1743,13 @@ font-size:18px;
 </div>
   
 <div class="card" id="subscribe">
-
-<h2>🔔 訂閱最新消息</h2>
-
-<p>
-留下 Email，收到最新文章、活動、療癒資源與免費下載通知。
-</p>
-
-<form
-action="https://script.google.com/macros/s/AKfycbyaD3qUf3lDufUmnz3HFuaVJWs6xSz8XpaZ6tV1Gu2GfL-fc2JE6scagLpad6wj2q_f/exec"
-method="POST"target="hidden_iframe"
-onsubmit="return checkFormSpam(this,'subscribe')">
-
-<div id="subscribeSuccess"
-style="display:none;
-margin-top:15px;
-padding:15px;
-background:#f5f9f5;
-border-radius:12px;">
-❤️ 訂閱成功，歡迎來到開心愛家園療癒。
-</div>
-  
-<input type="hidden" name="type" value="subscribe">
-<input type="hidden" name="form_key" value="BOBO-HAPPY-LOVE-2026-V4">
-<input type="hidden" name="start_time" class="start_time"> 
-<input type="hidden" name="website">
-<input type="hidden" name="start_time" class="start_time">
-<input name="email" type="email" placeholder="輸入你的 Email" required
-style="width:100%;padding:15px;margin:10px 0;border-radius:15px;border:1px solid #ddd;font-size:16px;">
-
-<button type="submit"
-style="background:#9b6a91;color:white;border:none;padding:15px 35px;border-radius:30px;font-size:18px;">
-我要訂閱
-</button>
-
-</form>
-
-<p>
-  <a class="linkbtn" href="newsletter.html">💌 免費訂閱 BoBo 的家園來信</a>
-</p>
-
+  <h2>🔔 訂閱最新消息</h2>
+  <p>每月一封家園來信，分享生活練習、療癒資源與活動消息。</p>
+  <p>
+    <a class="linkbtn" href="https://happy-love-home-healing-adwc7k.subscribepage.io/"
+       target="_blank" rel="noopener noreferrer"
+       style="background:#e58b42;color:#fff;">💌 免費訂閱 BoBo 的家園來信</a>
+  </p>
 </div>
 
 <!-- 網站完整入口｜訂閱區下方 -->
@@ -1918,9 +1885,6 @@ function checkFormSpam(form, type){
     showThankYou();
   }
 
-  if(type === "subscribe"){
-    showSubscribeSuccess();
-  }
 
   return true;
 }
@@ -1931,11 +1895,7 @@ function showThankYou(){
   },1000);
 }
 
-function showSubscribeSuccess(){
-  setTimeout(function(){
-    document.getElementById("subscribeSuccess").style.display="block";
-  },1000);
-}
+
  function showEncourageSuccess(){
   setTimeout(function(){
     document.getElementById("encourageSuccess").style.display="block";
