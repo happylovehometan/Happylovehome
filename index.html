@@ -697,6 +697,7 @@ main > img:first-child { width: min(92%, 800px); margin: 24px auto 20px; }
 }
 
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 
 <body>
@@ -1546,7 +1547,7 @@ Windows / Mac Chrome：右上角 ⋮ → 安裝開心療癒<br>
 <form
 action="https://script.google.com/macros/s/AKfycbyaD3qUf3lDufUmnz3HFuaVJWs6xSz8XpaZ6tV1Gu2GfL-fc2JE6scagLpad6wj2q_f/exec"
 method="POST"target="hidden_iframe"
-onsubmit="showThankYou()">
+onsubmit="return validateContactTurnstile(this)">
 
 <div id="contactSuccess"
 style="display:none;
@@ -1554,7 +1555,7 @@ margin-top:15px;
 padding:15px;
 background:#f5f9f5;
 border-radius:12px;">
-❤️ 訊息已送出，BoBo 會盡快回覆您。
+❤️ 已提交訊息，感謝你的來信。
 </div>
 
 <input type="hidden" name="type" value="contact">
@@ -1572,6 +1573,7 @@ style="width:100%;padding:15px;margin:10px 0;border-radius:15px;border:1px solid
 <textarea name="message" placeholder="想對 BoBo 說的話" required
 style="width:100%;height:140px;padding:15px;margin:10px 0;border-radius:15px;border:1px solid #ddd;font-size:16px;"></textarea>
 
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGtiZ016OW6t6I6q"></div>
 <button type="submit"
 style="background:#9b6a91;color:white;border:none;padding:15px 35px;border-radius:30px;font-size:18px;">
 送出訊息
@@ -1886,6 +1888,16 @@ function checkFormSpam(form, type){
   }
 
 
+  return true;
+}
+
+function validateContactTurnstile(form){
+  const token = form.querySelector('[name="cf-turnstile-response"]');
+  if (!token || !token.value) {
+    alert("請先完成人機驗證，謝謝你。");
+    return false;
+  }
+  showThankYou();
   return true;
 }
 
