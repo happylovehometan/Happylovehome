@@ -88,6 +88,62 @@
 @media(max-width:760px){.wm-traveler{width:6.2%}}
 @media(prefers-reduced-motion:reduce){.wm-traveler.wm-walking{transition:none}.wm-traveler.wm-walking img,.wm-lighthouse-glow.wm-lit{animation:none}}
 
+
+/* Mobile play mode: map and controls share one viewport */
+.wm-play{display:flex;flex-direction:column;gap:10px}
+.wm-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wm-play-title{font-size:15px;line-height:1.2;color:var(--ink);white-space:nowrap}
+.wm-tools{display:flex;align-items:center;gap:6px}
+.wm-tool{background:#fffdf8;border:1px solid #c9b8a1;border-radius:7px;padding:8px 12px;font-size:13px;color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
+.wm-status{gap:14px;line-height:1.2}
+.wm-status .wm-dice{width:44px;height:44px;font-size:26px;border-radius:9px}
+.wm-status-info .wm-small{font-size:11px;margin-bottom:3px}
+.wm-status-info strong{font-size:17px}
+.wm-board-scroll{position:relative;overflow:auto;max-height:none;min-height:0}
+.wm-board-scroll.wm-overview{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wm-board-scroll.wm-overview .wm-board{min-width:0;width:min(100%,var(--wm-overview-width,100%));flex:none}
+.wm-message{grid-column:auto;min-height:0;padding:10px 15px;line-height:1.45;flex-shrink:0}
+.wm-message-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wm-message h3{margin:0;font-size:18px;line-height:1.3}
+.wm-message #wm-event{margin:3px 0;font-size:12px}
+.wm-message #wm-question{font-size:14px;margin:4px 0}
+.wm-message #wm-forks{margin-top:6px}
+.wm-message #wm-forks button{padding:8px 10px;min-height:40px;flex:1}
+.wm-actionbar{display:flex;flex-wrap:nowrap;gap:8px;flex-shrink:0}
+.wm-actionbar #wm-roll{flex:3;font-weight:700;min-height:46px;padding:10px}
+.wm-actionbar #wm-reset{flex:1.2;min-height:46px;padding:10px;white-space:nowrap}
+.wm-foot{margin:0;font-size:11px}
+body.wm-game-open{overflow:hidden;overscroll-behavior:none}
+.wm-play.wm-fullscreen{position:fixed;inset:0;z-index:99999;border:0;border-radius:0;margin:0;box-sizing:border-box;height:100vh;height:100dvh;width:100%;max-width:none;padding:8px max(9px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));gap:7px;overflow:hidden;background:#f6f0e5}
+.wm-play.wm-fullscreen .wm-toolbar,.wm-play.wm-fullscreen .wm-status,.wm-play.wm-fullscreen .wm-actionbar{flex-shrink:0}
+.wm-play.wm-fullscreen .wm-board-scroll{flex:1 1 0;min-height:100px;max-height:none;scrollbar-width:thin;overscroll-behavior:contain}
+.wm-play.wm-fullscreen .wm-board{min-width:740px;width:max(100%,740px)}
+.wm-play.wm-fullscreen .wm-board-scroll.wm-overview .wm-board{min-width:0;width:min(100%,var(--wm-overview-width,100%))}
+.wm-play.wm-fullscreen .wm-message{max-height:29dvh;overflow:auto}
+.wm-play.wm-fullscreen .wm-foot{display:none}
+@media(max-width:760px){
+ .wm-play{padding:8px;gap:8px}
+ .wm-toolbar .wm-play-title{font-size:13px}
+ .wm-tool{font-size:12px;padding:8px}
+ .wm-status{gap:12px}
+ .wm-board-scroll:not(.wm-overview){height:295px;max-height:51dvh}
+ .wm-board-scroll.wm-overview{aspect-ratio:3/2}
+ .wm-message{padding:8px 10px}
+ .wm-message h3{font-size:16px}
+ .wm-message #wm-question{font-size:14px}
+ .wm-message #wm-event{font-size:12px}
+ .wm-actionbar .btn{font-size:14px;padding:10px}
+ .wm-play.wm-fullscreen .wm-board-scroll{height:auto;aspect-ratio:auto;max-height:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .wm-play.wm-fullscreen{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,34%);grid-template-rows:auto auto minmax(0,1fr) auto;gap:5px 9px}
+ .wm-play.wm-fullscreen .wm-toolbar{grid-column:1/-1}
+ .wm-play.wm-fullscreen .wm-status{grid-column:2;grid-row:2}
+ .wm-play.wm-fullscreen .wm-board-scroll{grid-column:1;grid-row:2/5;min-height:0}
+ .wm-play.wm-fullscreen .wm-message{grid-column:2;grid-row:3;max-height:none;min-height:0}
+ .wm-play.wm-fullscreen .wm-actionbar{grid-column:2;grid-row:4}
+}
+
 </style></head><body><a class="skip" href="#main">跳到主要內容</a><nav class="top" aria-label="主導覽"><div class="wrap nav-row"><a class="brand" href="index.html">開心愛家園療癒<small>HAPPY LOVE HOME HEALING</small></a><div class="nav-links"><a href="#themes">七個主題</a><a href="#practice">今日練習</a><a href="#resources">陪伴方式</a></div></div></nav><main id="main">
 <header class="wrap hero"><div><p class="eyebrow">WOMEN’S GENTLE SPACE · 女性安心陪伴</p><h1>照顧了很多人，<br/>也留一個位置<br/>給<em>自己。</em></h1><p class="lead">在情感、身體、關係與人生的變化裡，<br/>不必先整理好，才值得被聆聽。<br/>我們從今天最需要的地方，慢慢開始。</p><div class="actions"><a class="btn" href="#life-strengths">探索12種生活力量</a><a class="btn soft" href="#women-map-game">免費玩36格生活地圖</a><a class="btn soft" href="#female-cards">48張女性生活指引卡</a><a class="btn soft" href="#practice">先陪自己一下</a><a class="btn soft" href="#resources">看看陪伴方式</a><a class="btn soft" href="#nlp">女性 NLP 線上方案</a><a class="btn soft" href="#malaysia">馬來西亞優惠</a></div><p class="tiny">BoBo ❤️ 我在｜黑暗中的光．生活的燈塔</p></div><div class="hero-art"><svg viewBox="0 0 460 540" role="img" aria-label="窗邊花朵與一杯茶的原創插畫"><rect x="24" y="15" width="414" height="504" rx="205" fill="#e6eadf"/><path d="M44 450V230a187 187 0 0 1 374 0v220" fill="#f5f0e3" stroke="#c7cdbd" stroke-width="2"/><path d="M230 45v407M45 247h370" stroke="#c7cdbd" stroke-width="2"/><circle cx="330" cy="145" r="51" fill="#edcfc1"/><path d="M15 454h430" stroke="#a6b5a2" stroke-width="3"/><ellipse cx="218" cy="467" rx="146" ry="17" fill="#d7dcca"/><path d="M160 340h114l-16 115h-83z" fill="#b47b7b"/><path d="M215 345q-33-90 8-170M210 287q-70-20-82-90M218 256q60-34 75-80" fill="none" stroke="#6c826a" stroke-width="4"/><g fill="#92a186"><ellipse cx="175" cy="258" rx="35" ry="13" transform="rotate(35 175 258)"/><ellipse cx="247" cy="229" rx="35" ry="13" transform="rotate(-35 247 229)"/><ellipse cx="210" cy="210" rx="32" ry="12" transform="rotate(65 210 210)"/></g><g fill="#deb0b4"><circle cx="132" cy="184" r="22"/><circle cx="116" cy="204" r="21"/><circle cx="145" cy="210" r="21"/><circle cx="287" cy="169" r="22"/><circle cx="309" cy="185" r="21"/><circle cx="281" cy="193" r="20"/><circle cx="218" cy="164" r="25"/><circle cx="198" cy="178" r="20"/><circle cx="233" cy="185" r="21"/></g><g fill="#d4ad73"><circle cx="132" cy="201" r="7"/><circle cx="293" cy="184" r="7"/><circle cx="216" cy="179" r="7"/></g><path d="M305 397h54v39q-27 25-54 0z" fill="#faf7ee" stroke="#b5bba9" stroke-width="2"/><path d="M360 403q30 0 22 22-6 11-22 5" fill="none" stroke="#b5bba9" stroke-width="5"/><path d="M328 382q-9-12 0-23t0-24" fill="none" stroke="#b9bba9" stroke-width="2"/></svg><p class="art-note">不用一直堅強，也可以慢慢來。</p></div></header>
 <div class="ribbon">情緒有位置　·　關係有界線　·　生活裡也有自己</div>
@@ -139,14 +195,24 @@
 
 <section id="women-map-game" class="wrap section" aria-labelledby="wm-title">
   <div class="wm-heading"><div><p class="eyebrow">女性生活地圖 · 免費遊戲</p><h2 id="wm-title">36格・人生旅程</h2><p class="intro">擲骰子，走進自己的生活。每一格都有一個小提問；可以回答，也可以只是安靜地讀一讀。沒有輸贏，更沒有必須走完的路。</p></div><a class="btn soft" href="#female-cards">認識48張女性指引卡</a></div>
-  <div class="wm-play">
-    <div class="wm-controls">
-      <div class="wm-status"><span id="wm-dice" class="wm-dice" aria-label="骰子尚未擲出">—</span><div><span class="wm-small">目前位置</span><strong id="wm-progress">01 / 36</strong></div><div><span class="wm-small">已擲骰</span><strong id="wm-turns">0 次</strong></div></div>
-      <div class="wm-actions"><button class="btn" type="button" id="wm-roll">擲骰子</button><button class="btn soft" type="button" id="wm-reset">重新開始</button></div>
-      <div class="wm-message" aria-live="polite" aria-atomic="true"><span id="wm-kind" class="wm-type">起點</span><h3 id="wm-current">01 旅程開始</h3><p id="wm-event">準備好了，就擲出第一顆骰子。</p><p id="wm-question">今天，我希望給自己留下什麼空間？</p><div id="wm-forks" class="wm-actions" hidden></div></div>
+  <div class="wm-play" id="wm-play">
+    <div class="wm-toolbar">
+      <strong class="wm-play-title">女性生活地圖</strong>
+      <div class="wm-tools">
+        <button type="button" class="wm-tool" id="wm-overview" aria-pressed="false">看全圖</button>
+        <button type="button" class="wm-tool" id="wm-expand" aria-expanded="false">全螢幕遊戲</button>
+      </div>
     </div>
-    <div class="wm-board-scroll" id="wm-board-scroll" tabindex="0" aria-label="可左右滑動的地圖"><div id="wm-board" class="wm-board" aria-label="36格女性生活奇幻地圖"></div></div>
-    <p class="wm-foot">從下方01開始，沿著蜿蜒小路依號碼前進。跟著背包女孩沿小路散步，金色光圈標示所在格；手機可左右滑動地圖。</p>
+    <div class="wm-status"><span id="wm-dice" class="wm-dice" aria-label="骰子尚未擲出">—</span><span class="wm-status-info"><span class="wm-small">目前位置</span><strong id="wm-progress">01 / 36</strong></span><span class="wm-status-info"><span class="wm-small">已擲骰</span><strong id="wm-turns">0 次</strong></span></div>
+    <div class="wm-board-scroll" id="wm-board-scroll" tabindex="0" aria-label="可滑動的地圖，預設跟隨旅人"><div id="wm-board" class="wm-board" aria-label="36格女性生活奇幻地圖"></div></div>
+    <div class="wm-message" aria-live="polite" aria-atomic="true">
+      <div class="wm-message-head"><span id="wm-kind" class="wm-type">起點</span><h3 id="wm-current">01 旅程開始</h3></div>
+      <p id="wm-event">準備好了，就擲出第一顆骰子。</p>
+      <p id="wm-question">今天，我希望給自己留下什麼空間？</p>
+      <div id="wm-forks" class="wm-actions" hidden></div>
+    </div>
+    <div class="wm-actionbar wm-actions"><button class="btn" type="button" id="wm-roll">擲骰子</button><button class="btn soft" type="button" id="wm-reset">重新開始</button></div>
+    <p class="wm-foot">跟著女孩沿路散步。可滑動地圖或切換「看全圖」。</p>
   </div>
   <details class="wm-details"><summary>看看玩法 <span class="plus">＋</span></summary><div class="topic-body"><p>每次擲骰前進1至6格，落在禮物、支持、挑戰或分岔格時依提示移動一次；休息格不扣回合。超過36即抵達終點。不想回答提問也可以直接再擲骰。</p><p>本遊戲僅供日常自我覺察與娛樂，非心理測驗、心理治療、宗教預言或醫療服務。不需要登入；本頁不傳送或保存妳的遊戲選擇，重新整理後從頭開始。</p></div></details>
   <p class="tiny">© 2027 BoBo｜開心愛家園療癒 · happylovehomehealing.org</p>
@@ -267,7 +333,35 @@ const background="data:image/webp;base64,UklGRjwrCgBXRUJQVlA4IDArCgDwNhOdASoABgA
 
 const by=id=>document.getElementById(id);
 const board=by('wm-board'),roll=by('wm-roll'),reset=by('wm-reset'),forkBox=by('wm-forks');
-let position=1,turns=0,moving=false,pending=false,face=1;
+let position=1,turns=0,moving=false,pending=false,face=1,full=false,overview=false;
+const play=by('wm-play'),expand=by('wm-expand'),overviewBtn=by('wm-overview'),scroll=by('wm-board-scroll');
+const prefersMobile=()=>window.matchMedia('(max-width: 760px)').matches;
+function followMap(){
+ if(!scroll||overview)return;
+ const [px,py]=coords[position-1];
+ const x=board.offsetWidth*px/1536-scroll.clientWidth/2;
+ const y=board.offsetHeight*py/1024-scroll.clientHeight*.58;
+ scroll.scrollLeft=Math.max(0,x);
+ scroll.scrollTop=Math.max(0,y);
+}
+function syncMap(){
+ if(overview){scroll.style.setProperty('--wm-overview-width',full?Math.max(0,scroll.clientHeight*1.5)+'px':'100%');scroll.scrollLeft=0;scroll.scrollTop=0;}
+ else followMap();
+}
+function setFull(next){
+ full=next;
+ play.classList.toggle('wm-fullscreen',full);document.body.classList.toggle('wm-game-open',full);
+ expand.textContent=full?'退出全螢幕':'全螢幕遊戲';expand.setAttribute('aria-expanded',String(full));
+ if(full){play.setAttribute('role','region');play.setAttribute('aria-label','女性生活地圖遊戲');}
+ requestAnimationFrame(syncMap);
+}
+function toggleOverview(){
+ overview=!overview;scroll.classList.toggle('wm-overview',overview);overviewBtn.textContent=overview?'跟隨旅人':'看全圖';overviewBtn.setAttribute('aria-pressed',String(overview));requestAnimationFrame(syncMap);
+}
+expand.addEventListener('click',()=>setFull(!full));overviewBtn.addEventListener('click',toggleOverview);
+window.addEventListener('resize',()=>requestAnimationFrame(syncMap));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&full)setFull(false)});
+
 const stationEls=[];
 const pad=n=>String(n).padStart(2,'0');
 board.style.backgroundImage='url("'+background+'")';
@@ -290,8 +384,7 @@ function mark(){
  const [px,py]=coords[position-1];
  traveler.style.setProperty('--tx',100*px/1536+'%');traveler.style.setProperty('--ty',100*py/1024+'%');traveler.style.setProperty('--face',face);
  glow.classList.toggle('wm-lit',position===36);
- const scroll=by('wm-board-scroll');const tile=by('wm-tile-'+position);
- if(scroll&&tile&&scroll.scrollWidth>scroll.clientWidth){const left=board.offsetWidth*coords[position-1][0]/1536-scroll.clientWidth/2;scroll.scrollLeft=Math.max(0,left);}
+ followMap();
  by('wm-progress').textContent=pad(position)+' / 36';by('wm-turns').textContent=turns+' 次';
 }
 function show(n,message){
@@ -343,6 +436,7 @@ async function land(n,d){
 }
 roll.addEventListener('click',async()=>{
  if(moving||pending||position===36)return;
+ if(prefersMobile()&&!full)setFull(true);
  const d=1+Math.floor(Math.random()*6);turns++;moving=true;controls();
  by('wm-dice').textContent=String(d);by('wm-dice').setAttribute('aria-label','擲出'+d+'點');
  try{await walkTo(Math.min(36,position+d));await land(position,d);}
