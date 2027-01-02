@@ -144,6 +144,15 @@ body.wm-game-open{overflow:hidden;overscroll-behavior:none}
  .wm-play.wm-fullscreen .wm-actionbar{grid-column:2;grid-row:4}
 }
 
+
+/* calm walking and safe finish framing */
+.wm-traveler.wm-walking{transition:left .76s ease-in-out,top .76s ease-in-out}
+.wm-traveler.wm-walking img{animation:wm-step .70s ease-in-out infinite}
+.wm-traveler.wm-arrived{width:7%;transition:left .76s ease-in-out,top .76s ease-in-out;z-index:10}
+.wm-traveler.wm-arrived img{animation:none}
+@media(max-width:760px){.wm-traveler.wm-arrived{width:7.2%}}
+@media(prefers-reduced-motion:reduce){.wm-traveler.wm-walking,.wm-traveler.wm-arrived{transition:none}.wm-traveler.wm-walking img{animation:none}}
+
 </style></head><body><a class="skip" href="#main">跳到主要內容</a><nav class="top" aria-label="主導覽"><div class="wrap nav-row"><a class="brand" href="index.html">開心愛家園療癒<small>HAPPY LOVE HOME HEALING</small></a><div class="nav-links"><a href="#themes">七個主題</a><a href="#practice">今日練習</a><a href="#resources">陪伴方式</a></div></div></nav><main id="main">
 <header class="wrap hero"><div><p class="eyebrow">WOMEN’S GENTLE SPACE · 女性安心陪伴</p><h1>照顧了很多人，<br/>也留一個位置<br/>給<em>自己。</em></h1><p class="lead">在情感、身體、關係與人生的變化裡，<br/>不必先整理好，才值得被聆聽。<br/>我們從今天最需要的地方，慢慢開始。</p><div class="actions"><a class="btn" href="#life-strengths">探索12種生活力量</a><a class="btn soft" href="#women-map-game">免費玩36格生活地圖</a><a class="btn soft" href="#female-cards">48張女性生活指引卡</a><a class="btn soft" href="#practice">先陪自己一下</a><a class="btn soft" href="#resources">看看陪伴方式</a><a class="btn soft" href="#nlp">女性 NLP 線上方案</a><a class="btn soft" href="#malaysia">馬來西亞優惠</a></div><p class="tiny">BoBo ❤️ 我在｜黑暗中的光．生活的燈塔</p></div><div class="hero-art"><svg viewBox="0 0 460 540" role="img" aria-label="窗邊花朵與一杯茶的原創插畫"><rect x="24" y="15" width="414" height="504" rx="205" fill="#e6eadf"/><path d="M44 450V230a187 187 0 0 1 374 0v220" fill="#f5f0e3" stroke="#c7cdbd" stroke-width="2"/><path d="M230 45v407M45 247h370" stroke="#c7cdbd" stroke-width="2"/><circle cx="330" cy="145" r="51" fill="#edcfc1"/><path d="M15 454h430" stroke="#a6b5a2" stroke-width="3"/><ellipse cx="218" cy="467" rx="146" ry="17" fill="#d7dcca"/><path d="M160 340h114l-16 115h-83z" fill="#b47b7b"/><path d="M215 345q-33-90 8-170M210 287q-70-20-82-90M218 256q60-34 75-80" fill="none" stroke="#6c826a" stroke-width="4"/><g fill="#92a186"><ellipse cx="175" cy="258" rx="35" ry="13" transform="rotate(35 175 258)"/><ellipse cx="247" cy="229" rx="35" ry="13" transform="rotate(-35 247 229)"/><ellipse cx="210" cy="210" rx="32" ry="12" transform="rotate(65 210 210)"/></g><g fill="#deb0b4"><circle cx="132" cy="184" r="22"/><circle cx="116" cy="204" r="21"/><circle cx="145" cy="210" r="21"/><circle cx="287" cy="169" r="22"/><circle cx="309" cy="185" r="21"/><circle cx="281" cy="193" r="20"/><circle cx="218" cy="164" r="25"/><circle cx="198" cy="178" r="20"/><circle cx="233" cy="185" r="21"/></g><g fill="#d4ad73"><circle cx="132" cy="201" r="7"/><circle cx="293" cy="184" r="7"/><circle cx="216" cy="179" r="7"/></g><path d="M305 397h54v39q-27 25-54 0z" fill="#faf7ee" stroke="#b5bba9" stroke-width="2"/><path d="M360 403q30 0 22 22-6 11-22 5" fill="none" stroke="#b5bba9" stroke-width="5"/><path d="M328 382q-9-12 0-23t0-24" fill="none" stroke="#b9bba9" stroke-width="2"/></svg><p class="art-note">不用一直堅強，也可以慢慢來。</p></div></header>
 <div class="ribbon">情緒有位置　·　關係有界線　·　生活裡也有自己</div>
@@ -336,11 +345,16 @@ const board=by('wm-board'),roll=by('wm-roll'),reset=by('wm-reset'),forkBox=by('w
 let position=1,turns=0,moving=false,pending=false,face=1,full=false,overview=false;
 const play=by('wm-play'),expand=by('wm-expand'),overviewBtn=by('wm-overview'),scroll=by('wm-board-scroll');
 const prefersMobile=()=>window.matchMedia('(max-width: 760px)').matches;
+function visualPosition(n){
+ const [x,y]=coords[n-1];
+ if(n===36)return [260,190]; // whole figure beside the final lighthouse, not above the image edge
+ return [x,Math.max(163,y)];
+}
 function followMap(){
  if(!scroll||overview)return;
- const [px,py]=coords[position-1];
+ const [px,py]=visualPosition(position);
  const x=board.offsetWidth*px/1536-scroll.clientWidth/2;
- const y=board.offsetHeight*py/1024-scroll.clientHeight*.58;
+ const y=board.offsetHeight*(py/1024-.065)-scroll.clientHeight*.5;
  scroll.scrollLeft=Math.max(0,x);
  scroll.scrollTop=Math.max(0,y);
 }
@@ -381,7 +395,8 @@ const sprite=document.createElement('img');sprite.src="data:image/webp;base64,Uk
 const glow=document.createElement('div');glow.id='wm-lighthouse-glow';glow.className='wm-lighthouse-glow';glow.setAttribute('aria-hidden','true');board.append(glow);
 function mark(){
  for(const e of stationEls){const here=e.id==='wm-tile-'+position;e.classList.toggle('wm-current',here);if(here)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current');}
- const [px,py]=coords[position-1];
+ const [px,py]=visualPosition(position);
+ traveler.classList.toggle('wm-arrived',position===36);
  traveler.style.setProperty('--tx',100*px/1536+'%');traveler.style.setProperty('--ty',100*py/1024+'%');traveler.style.setProperty('--face',face);
  glow.classList.toggle('wm-lit',position===36);
  followMap();
@@ -407,7 +422,7 @@ async function walkTo(dest){
   const dx=coords[next-1][0]-coords[position-1][0];
   if(Math.abs(dx)>4)face=dx>0?1:-1;
   position=next;mark();
-  if(!reduced)await pause(330);
+  if(!reduced)await pause(880);
  }
  traveler.classList.toggle('wm-walking',false);
 }
@@ -420,7 +435,7 @@ async function choose(dest,from){
 }
 async function land(n,d){
  const t=tiles[n-1];show(n,'擲出 '+d+' 點，抵達 '+pad(n)+' 格。');
- if(n===36){show(36,'燈塔為妳亮起了！恭喜走完這段旅程，帶著妳看見的力量回到生活。');return}
+ if(n===36){show(36,'燈塔為妳亮起了！女孩會停在這裡，陪妳回顧走過的旅程。');return}
  if(jumps[n]){
   const dest=jumps[n];
   show(n,'擲出 '+d+' 點，抵達 '+pad(n)+' '+t.name+'：'+t.q);
